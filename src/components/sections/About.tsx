@@ -1,5 +1,5 @@
-import josephSleepingProfile from "../../assets/joseph-sleeping.png?w=64;128;256&format=png&as=srcset";
 import josephProfile from "../../assets/joseph.png?w=64;128;256&format=png&as=srcset";
+import josephSleepingProfile from "../../assets/joseph-sleeping.png?w=64;128;256&format=png&as=srcset";
 import { useTheme } from "../../lib/theme";
 import { FadeIn } from "../ui/FadeIn";
 import { Tooltip } from "../ui/Tooltip";
@@ -53,10 +53,9 @@ export function About() {
               </Tooltip>{" "}
               was my family&rsquo;s password to our 1 PC in the 90s. It has a story that&rsquo;s really only interesting
               to my family. The important part is it evokes the feeling of{" "}
-              <span className="font-medium text-amber-600 dark:text-amber-300">joy</span> and{" "}
-              <span className="font-medium text-amber-600 dark:text-amber-300">eagerness</span> that I felt as a kid
-              when I sat down at the computer. I want to create software that captures that same feeling — software
-              worth waking up for.
+              <span className="font-medium text-accent">joy</span> and{" "}
+              <span className="font-medium text-accent">eagerness</span> that I felt as a kid when I sat down at the
+              computer. I want to create software that captures that same feeling — software worth waking up for.
             </p>
             <p></p>
           </div>

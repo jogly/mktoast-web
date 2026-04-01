@@ -1,10 +1,11 @@
 import {
-  FloatingArrow,
-  FloatingPortal,
   arrow,
   autoUpdate,
+  FloatingArrow,
+  FloatingPortal,
   flip,
   offset,
+  type Placement,
   shift,
   useDismiss,
   useFloating,
@@ -14,9 +15,8 @@ import {
   useMergeRefs,
   useRole,
   useTransitionStyles,
-  type Placement,
 } from "@floating-ui/react";
-import { forwardRef, useRef, useState, type HTMLProps, type ReactNode } from "react";
+import { forwardRef, type HTMLProps, type ReactNode, useRef, useState } from "react";
 
 const ARROW_SIZE = 8;
 const GAP = 4;

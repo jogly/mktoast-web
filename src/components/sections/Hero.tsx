@@ -1,10 +1,11 @@
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import nightPngSrcset from "../../assets/hero-night.png?w=640;1280;1920&format=png&as=srcset";
+import nightWebpSrcset from "../../assets/hero-night.png?w=640;1280;1920&format=webp&as=srcset";
+import dayPngSrcset from "../../assets/hero-sky.png?w=640;1280;1920&format=png&as=srcset";
+import dayWebpSrcset from "../../assets/hero-sky.png?w=640;1280;1920&format=webp&as=srcset";
 import { useTheme } from "../../lib/theme";
 import { StarField } from "../ui/StarField";
-import dayWebpSrcset from "../../assets/hero-sky.png?w=640;1280;1920&format=webp&as=srcset";
-import dayPngSrcset from "../../assets/hero-sky.png?w=640;1280;1920&format=png&as=srcset";
-import nightWebpSrcset from "../../assets/hero-night.png?w=640;1280;1920&format=webp&as=srcset";
-import nightPngSrcset from "../../assets/hero-night.png?w=640;1280;1920&format=png&as=srcset";
 
 const maskStyle = {
   maskImage: "linear-gradient(to bottom, black 40%, transparent 100%)",
@@ -14,6 +15,13 @@ const maskStyle = {
 export function Hero() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
@@ -60,8 +68,8 @@ export function Hero() {
       {/* Scroll hint */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
+        animate={{ opacity: scrolled ? 0 : 1 }}
+        transition={scrolled ? { duration: 0.5 } : { delay: 1.2, duration: 0.8 }}
         className="absolute bottom-8 z-10"
       >
         <motion.div

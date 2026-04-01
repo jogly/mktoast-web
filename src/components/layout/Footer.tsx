@@ -1,7 +1,10 @@
+import { Github, MailIcon, Twitter } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
 const SOCIAL_LINKS = [
   // TODO: Replace with actual URLs
-  { label: "GitHub", href: "https://github.com/mktoast" },
-  { label: "X / Twitter", href: "https://x.com/mktoast" },
+  { label: "GitHub", href: "https://github.com/jogly", icon: Github },
+  { label: "X / Twitter", href: "https://x.com/traderjoeski", icon: Twitter },
 ];
 
 export function Footer() {
@@ -21,8 +24,9 @@ export function Footer() {
             {/* TODO: Replace with actual email */}
             <a
               href="mailto:hello@mktoast.com"
-              className="text-sm text-text-secondary transition-colors hover:text-text"
+              className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-text"
             >
+              <HugeiconsIcon icon={MailIcon} className="size-4" />
               hello@mktoast.com
             </a>
             {SOCIAL_LINKS.map((link) => (
@@ -31,8 +35,10 @@ export function Footer() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-text-secondary transition-colors hover:text-text"
+                className="inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-text"
               >
+                {link.icon && <HugeiconsIcon icon={link.icon} className="size-4" />}
+
                 {link.label}
               </a>
             ))}
@@ -45,8 +51,10 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Make Toast LLC. All rights reserved.
           </p>
           <div className="flex gap-6">
-            {/* TODO: Replace with actual policy pages */}
-            <a href="#" className="font-mono text-text-muted text-xs transition-colors hover:text-text-secondary">
+            <a
+              href="/privacy"
+              className="font-mono text-text-muted text-xs transition-colors hover:text-text-secondary"
+            >
               Privacy
             </a>
           </div>

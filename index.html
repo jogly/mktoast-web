@@ -15,6 +15,16 @@
 
 <body>
   <div id="root"></div>
+  <script>
+    // Handle GitHub Pages SPA redirect from 404.html
+    (function () {
+      var q = location.search;
+      if (q && q[1] === "/") {
+        var path = q.slice(1).split("&")[0];
+        history.replaceState(null, "", path + location.hash);
+      }
+    })();
+  </script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

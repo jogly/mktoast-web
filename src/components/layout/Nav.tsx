@@ -1,7 +1,7 @@
+import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { useTheme } from "../../lib/theme";
 import { ThemeToggle } from "../ui/ThemeToggle";
-import clsx from "clsx";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -50,7 +50,7 @@ export function Nav() {
               {link.label}
             </a>
           ))}
-          <ThemeToggle theme={theme} toggle={toggle} />
+          <ThemeToggle theme={theme} toggle={toggle} className="-translate-y-px" />
         </div>
 
         {/* Mobile: toggle + hamburger */}

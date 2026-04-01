@@ -1,14 +1,16 @@
 import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import clsx from "clsx";
 import { easeInOut, motion } from "motion/react";
 import { useState } from "react";
 
 type ThemeToggleProps = {
+  className?: string;
   theme: string;
   toggle: () => void;
 };
 
-export function ThemeToggle({ theme, toggle }: ThemeToggleProps) {
+export function ThemeToggle({ theme, toggle, className }: ThemeToggleProps) {
   const [rotation, setRotation] = useState(theme === "light" ? 180 : 0);
 
   function handleToggle() {
@@ -20,7 +22,7 @@ export function ThemeToggle({ theme, toggle }: ThemeToggleProps) {
     <button
       onClick={handleToggle}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="relative h-8 w-8 overflow-hidden rounded-full border border-surface/20 transition-colors duration-1000 hover:border-border-strong"
+      className={clsx("relative h-8 w-8 overflow-hidden rounded-full transition-colors duration-1000", className)}
     >
       <motion.div
         className="absolute inset-0 grid h-[200%] grid-cols-1 place-items-center"
