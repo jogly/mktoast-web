@@ -8,7 +8,7 @@ export function About() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   return (
-    <section id="about" className="px-6 py-12">
+    <section id="about" className="px-6 py-16">
       <div className="container mx-auto flex max-w-narrow flex-col items-start gap-4">
         <FadeIn>
           <span className="font-mono text-accent text-xs uppercase tracking-widest">Founder</span>
