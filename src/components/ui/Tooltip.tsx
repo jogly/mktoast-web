@@ -84,7 +84,7 @@ interface TooltipContentProps {
   children: ReactNode;
   _context?: ReturnType<typeof useFloating>["context"];
   _floatingStyles?: React.CSSProperties;
-  _arrowRef?: React.RefObject<SVGSVGElement>;
+  _arrowRef?: React.RefObject<SVGSVGElement | null>;
   _setFloating?: (node: HTMLElement | null) => void;
   _getFloatingProps?: (props?: Record<string, unknown>) => Record<string, unknown>;
   _open?: boolean;
