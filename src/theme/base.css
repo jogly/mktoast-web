@@ -1,0 +1,56 @@
+@import "./variables.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/playfair-display";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    transition:
+      background-color 1s ease,
+      color 1s ease;
+  }
+
+  /* Propagate the 1s transition to all themed elements */
+  *,
+  *::before,
+  *::after {
+    transition:
+      background-color 1s ease,
+      color 1s ease,
+      border-color 1s ease,
+      box-shadow 1s ease;
+  }
+
+  ::selection {
+    background-color: rgba(212, 136, 92, 0.3);
+    color: var(--color-text);
+  }
+
+  .dark ::selection {
+    background-color: rgba(123, 164, 204, 0.3);
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}

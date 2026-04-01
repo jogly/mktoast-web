@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Light (default) ---- */
+  --color-bg: #f8f4ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0ebe4;
+  --color-surface-hover: #e8e2d9;
+
+  --color-text: #2a2520;
+  --color-text-secondary: rgba(42, 37, 32, 0.6);
+  --color-text-muted: rgba(42, 37, 32, 0.35);
+
+  --color-border: rgba(42, 37, 32, 0.1);
+  --color-border-strong: rgba(42, 37, 32, 0.18);
+
+  --color-accent: #d4885c;
+  --color-accent-bright: #e8a06a;
+  --color-sky: #5b9bd5;
+  --color-sky-light: #a3cbeb;
+  --color-peach: #f0c9a8;
+  --color-warm: #f5dcc8;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Fira Code", "SF Mono", Menlo, monospace;
+  --font-display: "Playfair Display Variable", "Playfair Display", "Georgia", serif;
+
+  --max-width-content: 68rem;
+  --max-width-narrow: 44rem;
+  --max-width-xs: 28rem;
+}
+
+/* ---- Dark overrides ---- */
+:root.dark {
+  --color-bg: #0c1220;
+  --color-surface: #141e30;
+  --color-surface-2: #1a2740;
+  --color-surface-hover: #223350;
+
+  --color-text: #e8ecf2;
+  --color-text-secondary: rgba(234, 239, 244, 0.756);
+  --color-text-muted: rgba(232, 236, 242, 0.35);
+
+  --color-border: rgba(232, 236, 242, 0.1);
+  --color-border-strong: rgba(232, 236, 242, 0.18);
+
+  --color-accent: #7ba4cc;
+  --color-accent-bright: #a3cbeb;
+}
