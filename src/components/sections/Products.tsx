@@ -1,3 +1,5 @@
+import slashtableIconPng from "../../assets/slashtable_bg.png?w=80;160&format=png&as=srcset";
+import slashtableIconWebp from "../../assets/slashtable_bg.png?w=80;160&format=webp&as=srcset";
 import { FadeIn } from "../ui/FadeIn";
 
 interface ProductTag {
@@ -14,7 +16,6 @@ interface Product {
   url: string;
   platform: string;
   tags: ProductTag[];
-  preview: string[];
 }
 
 const PRODUCTS: Product[] = [
@@ -32,7 +33,6 @@ const PRODUCTS: Product[] = [
       { label: "Plugin System", color: "#cc44ff" },
       { label: "Vim Bindings", color: "#ffcc00" },
     ],
-    preview: ["SELECT * FROM orders", "  WHERE user_id = :id", "  LIMIT 100;"],
   },
 ];
 
@@ -57,21 +57,18 @@ export function Products() {
                 rel="noopener noreferrer"
                 className="group flex flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-lg"
               >
-                {/* Code preview strip */}
-                <div className="relative overflow-hidden border-border border-b bg-surface-2 px-5 py-4 font-mono text-text-muted text-xs leading-relaxed">
-                  <div className="absolute inset-0 bg-linear-to-br from-[#00d4ff] to-[#cc44ff] opacity-[0.03]" />
-                  {/* Traffic lights */}
-                  <div className="mb-3 flex gap-1.5">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ff5f57] opacity-70" />
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#febc2e] opacity-70" />
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#28c840] opacity-70" />
-                  </div>
-                  {product.preview.map((line, j) => (
-                    <div key={line} className="opacity-60">
-                      <span className="mr-3 select-none text-text-muted">{j + 1}</span>
-                      <span>{line}</span>
-                    </div>
-                  ))}
+                {/* Icon header */}
+                <div className="relative flex items-center justify-center overflow-hidden border-border border-b bg-surface-2 py-8">
+                  <div className="absolute inset-0 bg-linear-to-br from-[#c4623a]/10 to-accent-bright/5" />
+                  <picture className="relative h-20 w-20">
+                    <source srcSet={slashtableIconWebp} sizes="80px" type="image/webp" />
+                    <img
+                      srcSet={slashtableIconPng}
+                      sizes="80px"
+                      alt="SlashTable"
+                      className="h-20 w-20 drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </picture>
                 </div>
 
                 {/* Card body */}
